@@ -1,0 +1,189 @@
+/* CONTENEDOR PRINCIPAL */
+.proveedor-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    font-family: "Poppins", sans-serif;
+}
+
+/* TITULOS */
+.proveedor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.titulo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.subtitulo {
+    color: #7f8c8d;
+}
+
+/* BOTON NUEVO */
+.btn-nuevo {
+    background: #3498db;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-nuevo:hover {
+    background: #2980b9;
+}
+
+/* TABLA */
+.tabla-proveedor table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabla-proveedor th {
+    background: #f4f6f7;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.tabla-proveedor td {
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-editar,
+.btn-eliminar {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn-eliminar { color: #e74c3c; }
+.btn-editar { color: #2980b9; }
+
+/* ---------- MODALES ---------- */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.45);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* TARJETA DEL MODAL */
+.modal-card {
+    background: #fff;
+    width: 720px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* TITULO MODAL */
+.modal-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+/* GRID DE FORMULARIO */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* CAMPOS */
+.campo label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dce1e6;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: border 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #3498db;
+}
+
+.campo-full {
+    grid-column: span 2;
+}
+
+/* ACCIONES DEL FORMULARIO */
+.acciones-form {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.btn-cancelar {
+    background: #bdc3c7;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-cancelar:hover {
+    background: #a6acaf;
+}
+
+.btn-crear {
+    background: #2ecc71;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-crear:hover {
+    background: #27ae60;
+}

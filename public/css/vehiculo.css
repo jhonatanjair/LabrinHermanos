@@ -1,0 +1,223 @@
+.vehiculos-container {
+    padding: 20px;
+    background: #f9fafc;
+}
+
+.vehiculos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.titulo {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.subtitulo {
+    color: #7f8c8d;
+    margin-top: 3px;
+}
+
+.btn-nuevo {
+    background: #e67e22;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.btn-nuevo:hover {
+    background: #ec8033;
+}
+
+.tarjetas-resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tarjeta {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    text-align: center;
+}
+.tarjeta p {
+    color: #7f8c8d;
+    margin-bottom: 6px;
+}
+.tarjeta-activos h2 { color: #27ae60; }
+.tarjeta-mantenimiento h2 { color: #f39c12; }
+.tarjeta-fuera h2 { color: #e74c3c; }
+.tarjeta-total h2 { color: #34495e; }
+
+.buscador input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #dfe6e9;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.tabla-vehiculos table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.tabla-vehiculos th, .tabla-vehiculos td {
+    padding: 12px 15px;
+    text-align: center;
+}
+
+.tabla-vehiculos thead {
+    background: #f4f6f8;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.estado {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.estado.activo { background: #d4edda; color: #155724; }
+.estado.en-mantenimiento { background: #fff3cd; color: #856404; }
+.estado.fuera-de-servicio { background: #f8d7da; color: #721c24; }
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-accion {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+.btn-accion.editar { color: #f1c40f; }
+.btn-accion.eliminar { color: #e74c3c; }
+
+.sin-registros {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 15px;
+}
+
+/* Fondo oscuro translúcido */
+.modal-personalizado {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor del modal */
+.modal-contenido {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    width: 850px; 
+    max-width: 95%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 10000;
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-contenido h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Rejilla de inputs */
+.modal-contenido .grid-datos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 25px;
+}
+
+/* Etiquetas */
+.modal-contenido label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 6px;
+}
+
+
+/* Inputs y selects */
+.modal-contenido input,
+.modal-contenido select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.modal-contenido input:focus,
+.modal-contenido select:focus {
+    border-color: #e67e22;
+    outline: none;
+}
+
+/* Botones */
+.modal-contenido .acciones-form {
+    text-align: right;
+    margin-top: 25px;
+}
+
+.btn-cancelar {
+    background: #7f8c8d;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-cancelar:hover {
+    background: #636e72;
+}
+
+.btn-crear {
+    background: #e67e22;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-left: 10px;
+}
+
+.btn-crear:hover {
+    background: #d35400;
+}
