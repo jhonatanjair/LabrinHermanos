@@ -19,7 +19,7 @@
 .subtitulo { color: #7f8c8d; margin-top: 4px; }
 
 .btn-nuevo {
-    background: #3498db;
+    background: #ec8033;
     color: #fff;
     padding: 10px 16px;
     border-radius: 8px;
@@ -27,7 +27,7 @@
     cursor: pointer;
     font-weight: bold;
 }
-.btn-nuevo:hover { background: #2980b9; }
+.btn-nuevo:hover { background: #ec8033; }
 
 /* TABLA */
 .tabla-proveedor table {
@@ -89,7 +89,7 @@ input, select {
 }
 
 .btn-guardar {
-    background: #2ecc71;
+    background: #ec8033;
     color: #fff;
     padding: 8px 16px;
     border-radius: 6px;

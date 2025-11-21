@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -11,13 +10,21 @@ return new class extends Migration
     {
         Schema::create('conductor', function (Blueprint $table) {
             $table->id('id_conductor');
-            $table->char('dni', 8)->unique();
+
+            // ⚠️ Cambiado: ahora DNI es archivo PDF
+            $table->string('dni')->nullable();  // PDF
+
             $table->string('nombre', 100)->nullable();
             $table->date('fecha_nacimiento')->nullable();
             $table->string('telefono', 20)->nullable();
-            $table->string('licencia', 50)->nullable();
-            $table->string('sctr', 50)->nullable();
-            $table->text('record_conductor')->nullable();
+
+            // PDFs
+            $table->string('licencia')->nullable();
+            $table->string('sctr')->nullable();
+
+            // ⚠️ Cambiado: Record también archivo PDF
+            $table->string('record_conductor')->nullable();  // PDF
+
             $table->timestamps();
         });
     }

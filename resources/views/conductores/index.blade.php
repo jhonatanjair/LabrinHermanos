@@ -7,29 +7,27 @@
 @endpush
 
 @section('content')
-
-<div class="conductores-container">
+<div class="conductor-container">
 
     <!-- ENCABEZADO -->
-    <div class="conductores-header">
+    <div class="conductor-header">
         <div>
             <h1 class="titulo">Gestión de Conductores</h1>
-            <p class="subtitulo">Administra los datos de los conductores del sistema</p>
+            <p class="subtitulo">Administra los conductores registrados</p>
         </div>
-
         <button class="btn-nuevo" id="btnAbrirModal">
             + Nuevo Conductor
         </button>
     </div>
 
     <!-- TABLA -->
-    <div class="tabla-conductores">
+    <div class="tabla-conductor">
         <table>
             <thead>
                 <tr>
                     <th>DNI</th>
                     <th>Nombre</th>
-                    <th>Fecha Nacimiento</th>
+                    <th>Fecha Nac.</th>
                     <th>Teléfono</th>
                     <th>Licencia</th>
                     <th>SCTR</th>
@@ -39,64 +37,106 @@
             </thead>
 
             <tbody>
-                @forelse($conductores as $conductor)
-                <tr>
-                    <td>{{ $conductor->dni }}</td>
-                    <td>{{ $conductor->nombre }}</td>
-                    <td>{{ $conductor->fecha_nacimiento }}</td>
-                    <td>{{ $conductor->telefono }}</td>
-                    <td>{{ $conductor->licencia }}</td>
-                    <td>{{ $conductor->sctr }}</td>
-                    <td>{{ $conductor->record_conductor }}</td>
+                @forelse ($conductores as $c)
+                    <tr>
+                        <!-- DNI -->
+                        <td>
+                            @if($c->dni)
+                                <a href="{{ asset('storage/'.$c->dni) }}" target="_blank" class="btn-pdf">
+                                    <i class="fas fa-file-pdf"></i> Ver PDF
+                                </a>
+                            @else
+                                <span class="sin-pdf">Sin archivo</span>
+                            @endif
+                        </td>
 
-                    <td class="acciones">
-                        <button class="btn-editar"
-                            onclick="abrirModalEditar(
-                                {{ $conductor->id_conductor }},
-                                '{{ $conductor->dni }}',
-                                '{{ $conductor->nombre }}',
-                                '{{ $conductor->fecha_nacimiento }}',
-                                '{{ $conductor->telefono }}',
-                                '{{ $conductor->licencia }}',
-                                '{{ $conductor->sctr }}',
-                                `{{ $conductor->record_conductor }}`
-                            )">✏️</button>
+                        <!-- Nombre -->
+                        <td>{{ $c->nombre }}</td>
+                        <td>{{ $c->fecha_nacimiento }}</td>
+                        <td>{{ $c->telefono }}</td>
 
-                        <form action="{{ route('conductores.destroy', $conductor->id_conductor) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn-eliminar" onclick="return confirm('¿Eliminar conductor?')">🗑️</button>
-                        </form>
-                    </td>
-                </tr>
+                        <!-- Licencia -->
+                        <td>
+                            @if($c->licencia)
+                                <a href="{{ asset('storage/'.$c->licencia) }}" target="_blank" class="btn-pdf">
+                                    <i class="fas fa-file-pdf"></i> Ver PDF
+                                </a>
+                            @else
+                                <span class="sin-pdf">Sin archivo</span>
+                            @endif
+                        </td>
 
+                        <!-- SCTR -->
+                        <td>
+                            @if($c->sctr)
+                                <a href="{{ asset('storage/'.$c->sctr) }}" target="_blank" class="btn-pdf">
+                                    <i class="fas fa-file-pdf"></i> Ver PDF
+                                </a>
+                            @else
+                                <span class="sin-pdf">Sin archivo</span>
+                            @endif
+                        </td>
+
+                        <!-- Record -->
+                        <td>
+                            @if($c->record_conductor)
+                                <a href="{{ asset('storage/'.$c->record_conductor) }}" target="_blank" class="btn-pdf">
+                                    <i class="fas fa-file-pdf"></i> Ver PDF
+                                </a>
+                            @else
+                                <span class="sin-pdf">Sin archivo</span>
+                            @endif
+                        </td>
+
+                        <!-- Acciones -->
+                        <td class="acciones">
+                            <button class="btn-editar"
+                                onclick="abrirModalEditar(
+                                    '{{ $c->id_conductor }}',
+                                    '{{ $c->nombre }}',
+                                    '{{ $c->fecha_nacimiento }}',
+                                    '{{ $c->telefono }}',
+                                    '{{ $c->dni }}',
+                                    '{{ $c->licencia }}',
+                                    '{{ $c->sctr }}',
+                                    '{{ $c->record_conductor }}'
+                                )">
+                                <i class="fas fa-edit"></i>
+                            </button>
+
+                            <form action="{{ route('conductores.destroy', $c->id_conductor) }}"
+                                method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn-eliminar"
+                                        onclick="return confirm('¿Eliminar este conductor?')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+
+                    </tr>
                 @empty
-                <tr>
-                    <td colspan="8" style="text-align:center; padding:15px;">
-                        No hay conductores registrados
-                    </td>
-                </tr>
+                    <tr><td colspan="8">No hay conductores registrados.</td></tr>
                 @endforelse
             </tbody>
+
         </table>
     </div>
-
 </div>
 
-<!-- ========================================================= -->
-<!-- ===================== MODAL REGISTRAR ==================== -->
-<!-- ========================================================= -->
 
+<!-- MODAL REGISTRAR -->
 <div id="modalConductor" class="modal">
     <div class="modal-contenido">
         <h2>Registrar Conductor</h2>
 
-        <form action="{{ route('conductores.store') }}" method="POST">
+        <form action="{{ route('conductores.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="campo">
-                <label>DNI</label>
-                <input type="text" name="dni" maxlength="8" required>
+                <label>DNI (PDF)</label>
+                <input type="file" name="dni" accept="application/pdf">
             </div>
 
             <div class="campo">
@@ -115,117 +155,86 @@
             </div>
 
             <div class="campo">
-                <label>Licencia</label>
-                <input type="text" name="licencia">
+                <label>Licencia (PDF)</label>
+                <input type="file" name="licencia" accept="application/pdf">
             </div>
 
             <div class="campo">
-                <label>SCTR</label>
-                <input type="text" name="sctr">
+                <label>SCTR (PDF)</label>
+                <input type="file" name="sctr" accept="application/pdf">
             </div>
 
             <div class="campo">
-                <label>Record del Conductor</label>
-                <textarea name="record_conductor"></textarea>
+                <label>Record del Conductor (PDF)</label>
+                <input type="file" name="record_conductor" accept="application/pdf">
             </div>
 
             <div class="acciones-modal">
-                <button type="button" class="btn-cancelar" id="cerrarNuevo">Cancelar</button>
-                <button type="submit" class="btn-guardar">Registrar</button>
+                <button type="button" class="btn-cancelar" id="cerrarModal">Cancelar</button>
+                <button type="submit" class="btn-guardar">Guardar</button>
             </div>
         </form>
     </div>
 </div>
 
-<!-- ========================================================= -->
-<!-- ====================== MODAL EDITAR ===================== -->
-<!-- ========================================================= -->
 
+<!-- MODAL EDITAR -->
 <div id="modalEditar" class="modal">
     <div class="modal-contenido">
         <h2>Editar Conductor</h2>
 
-        <form id="formEditarConductor" method="POST">
+        <form id="formEditar" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
             <div class="campo">
-                <label>DNI</label>
-                <input type="text" id="edit_dni" name="dni" maxlength="8" required>
+                <label>Nueva Licencia (PDF)</label>
+                <input type="file" name="licencia" accept="application/pdf">
             </div>
 
             <div class="campo">
-                <label>Nombre Completo</label>
-                <input type="text" id="edit_nombre" name="nombre" required>
+                <label>Nuevo SCTR (PDF)</label>
+                <input type="file" name="sctr" accept="application/pdf">
             </div>
 
             <div class="campo">
-                <label>Fecha de Nacimiento</label>
-                <input type="date" id="edit_fecha" name="fecha_nacimiento">
+                <label>Nuevo DNI (PDF)</label>
+                <input type="file" name="dni" accept="application/pdf">
             </div>
 
             <div class="campo">
-                <label>Teléfono</label>
-                <input type="text" id="edit_telefono" name="telefono">
-            </div>
-
-            <div class="campo">
-                <label>Licencia</label>
-                <input type="text" id="edit_licencia" name="licencia">
-            </div>
-
-            <div class="campo">
-                <label>SCTR</label>
-                <input type="text" id="edit_sctr" name="sctr">
-            </div>
-
-            <div class="campo">
-                <label>Record del Conductor</label>
-                <textarea id="edit_record" name="record_conductor"></textarea>
+                <label>Nuevo Record (PDF)</label>
+                <input type="file" name="record_conductor" accept="application/pdf">
             </div>
 
             <div class="acciones-modal">
                 <button type="button" class="btn-cancelar" id="cerrarEditar">Cancelar</button>
                 <button type="submit" class="btn-guardar">Actualizar</button>
             </div>
+
         </form>
     </div>
 </div>
 
-@endsection
+
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+document.getElementById('btnAbrirModal').onclick = () =>
+    document.getElementById('modalConductor').style.display = 'flex';
 
-    const modalNuevo = document.getElementById('modalConductor');
-    const modalEditar = document.getElementById('modalEditar');
+document.getElementById('cerrarModal').onclick = () =>
+    document.getElementById('modalConductor').style.display = 'none';
 
-    document.getElementById('btnAbrirModal').onclick = () => modalNuevo.style.display = 'flex';
-    document.getElementById('cerrarNuevo').onclick = () => modalNuevo.style.display = 'none';
-    document.getElementById('cerrarEditar').onclick = () => modalEditar.style.display = 'none';
+document.getElementById('cerrarEditar').onclick = () =>
+    document.getElementById('modalEditar').style.display = 'none';
 
-    window.abrirModalEditar = function(id, dni, nombre, fecha, telefono, licencia, sctr, record) {
 
-        modalEditar.style.display = 'flex';
-
-        document.getElementById('edit_dni').value = dni;
-        document.getElementById('edit_nombre').value = nombre;
-        document.getElementById('edit_fecha').value = fecha;
-        document.getElementById('edit_telefono').value = telefono;
-        document.getElementById('edit_licencia').value = licencia;
-        document.getElementById('edit_sctr').value = sctr;
-        document.getElementById('edit_record').value = record;
-
-        document.getElementById('formEditarConductor').action = `/conductores/${id}`;
-    };
-
-    // Cerrar por click fuera
-    window.onclick = (e) => {
-        if (e.target === modalNuevo) modalNuevo.style.display = 'none';
-        if (e.target === modalEditar) modalEditar.style.display = 'none';
-    };
-
-});
+function abrirModalEditar(id, nombre, fecha, telefono, dni, licencia, sctr, record) {
+    document.getElementById('formEditar').action = `/conductores/${id}`;
+    document.getElementById('modalEditar').style.display = 'flex';
+}
 </script>
 @endpush
+
+@endsection

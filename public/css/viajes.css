@@ -29,7 +29,7 @@
 
 /* BOTON NUEVO */
 .btn-nuevo {
-    background: #3498db;
+    background: #ec8033;
     color: #fff;
     padding: 10px 18px;
     border-radius: 8px;
@@ -76,7 +76,7 @@
     font-size: 18px;
 }
 
-.btn-eliminar { color: #e74c3c; }
+.btn-eliminar { color: #ec8033; }
 .btn-editar { color: #2980b9; }
 
 /* ---------- MODALES ---------- */
@@ -174,7 +174,7 @@
 }
 
 .btn-crear {
-    background: #2ecc71;
+    background: #ec8033;
     color: #fff;
     padding: 10px 22px;
     border-radius: 8px;
@@ -185,5 +185,5 @@
 }
 
 .btn-crear:hover {
-    background: #27ae60;
+    background: #ec8033;
 }

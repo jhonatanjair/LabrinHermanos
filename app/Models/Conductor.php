@@ -15,8 +15,9 @@ class Conductor extends Model
         'nombre',
         'fecha_nacimiento',
         'telefono',
-        'licencia',
-        'sctr',
+        'licencia',   // ahora almacena archivo
+        'sctr',       // ahora almacena archivo
         'record_conductor',
     ];
 }
+

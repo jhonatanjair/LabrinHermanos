@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Conductor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ConductorController extends Controller
 {
@@ -14,53 +15,98 @@ class ConductorController extends Controller
         return view('conductores.index', compact('conductores'));
     }
 
-    // Registrar nuevo conductor
     public function store(Request $request)
     {
         $request->validate([
-            'dni' => 'required|digits:8|unique:conductor,dni',
+            'dni' => 'nullable|file|mimes:pdf|max:2048',
             'nombre' => 'required|string|max:100',
             'fecha_nacimiento' => 'nullable|date',
             'telefono' => 'nullable|string|max:20',
-            'licencia' => 'nullable|string|max:50',
-            'sctr' => 'nullable|string|max:50',
-            'record_conductor' => 'nullable|string',
+            'licencia' => 'nullable|file|mimes:pdf|max:2048',
+            'sctr' => 'nullable|file|mimes:pdf|max:2048',
+            'record_conductor' => 'nullable|file|mimes:pdf|max:2048',
         ]);
 
-        Conductor::create($request->all());
+        $data = $request->all();
+
+        // Guardar archivos PDF
+        if ($request->hasFile('dni')) {
+            $data['dni'] = $request->file('dni')->store('dni', 'public');
+        }
+
+        if ($request->hasFile('licencia')) {
+            $data['licencia'] = $request->file('licencia')->store('licencias', 'public');
+        }
+
+        if ($request->hasFile('sctr')) {
+            $data['sctr'] = $request->file('sctr')->store('sctr', 'public');
+        }
+
+        if ($request->hasFile('record_conductor')) {
+            $data['record_conductor'] = $request->file('record_conductor')->store('records', 'public');
+        }
+
+        Conductor::create($data);
 
         return redirect()->route('conductores.index')
             ->with('success', 'Conductor registrado correctamente.');
     }
 
-    // Actualizar conductor
+
+    // ================================
+    //      ACTUALIZAR CONDUCTOR
+    // ================================
     public function update(Request $request, $id)
     {
         $conductor = Conductor::findOrFail($id);
 
         $request->validate([
-            'dni' => 'required|digits:8|unique:conductor,dni,' . $id . ',id_conductor',
+            'dni' => 'nullable|file|mimes:pdf|max:2048',
             'nombre' => 'required|string|max:100',
             'fecha_nacimiento' => 'nullable|date',
             'telefono' => 'nullable|string|max:20',
-            'licencia' => 'nullable|string|max:50',
-            'sctr' => 'nullable|string|max:50',
-            'record_conductor' => 'nullable|string',
+            'licencia' => 'nullable|file|mimes:pdf|max:2048',
+            'sctr' => 'nullable|file|mimes:pdf|max:2048',
+            'record_conductor' => 'nullable|file|mimes:pdf|max:2048',
         ]);
 
-        $conductor->update($request->all());
+        $data = $request->all();
+
+        // DNI
+        if ($request->hasFile('dni')) {
+            if ($conductor->dni && Storage::disk('public')->exists($conductor->dni)) {
+                Storage::disk('public')->delete($conductor->dni);
+            }
+            $data['dni'] = $request->file('dni')->store('dni', 'public');
+        }
+
+        // LICENCIA
+        if ($request->hasFile('licencia')) {
+            if ($conductor->licencia && Storage::disk('public')->exists($conductor->licencia)) {
+                Storage::disk('public')->delete($conductor->licencia);
+            }
+            $data['licencia'] = $request->file('licencia')->store('licencias', 'public');
+        }
+
+        // SCTR
+        if ($request->hasFile('sctr')) {
+            if ($conductor->sctr && Storage::disk('public')->exists($conductor->sctr)) {
+                Storage::disk('public')->delete($conductor->sctr);
+            }
+            $data['sctr'] = $request->file('sctr')->store('sctr', 'public');
+        }
+
+        // RECORD
+        if ($request->hasFile('record_conductor')) {
+            if ($conductor->record_conductor && Storage::disk('public')->exists($conductor->record_conductor)) {
+                Storage::disk('public')->delete($conductor->record_conductor);
+            }
+            $data['record_conductor'] = $request->file('record_conductor')->store('records', 'public');
+        }
+
+        $conductor->update($data);
 
         return redirect()->route('conductores.index')
             ->with('success', 'Conductor actualizado correctamente.');
-    }
-
-    // Eliminar conductor
-    public function destroy($id)
-    {
-        $conductor = Conductor::findOrFail($id);
-        $conductor->delete();
-
-        return redirect()->route('conductores.index')
-            ->with('success', 'Conductor eliminado correctamente.');
     }
 }
